@@ -1,0 +1,94 @@
+---
+title: "Trabajo Final"
+subtitle: "Inferencia II"
+lang: es
+
+author:
+  - name: "Mariana Rodríguez"
+  - name: "Ariana Leal"
+
+date: 2026-12-03
+date-format: "DD/MM/YYYY"
+
+format: pdf
+---
+
+::: {style="font-size: 0.9em; text-align: left;"}
+**Licenciatura en Estadística - FCEA, UdelaR**\
+**Docente:** Ignacio Alvarez, Fabricio Camacho
+:::
+
+------------------------------------------------------------------------
+
+# Trabajo final - Inferencia II
+
+El trabajo, considerando la entrega y la presentación, debe incluir:
+1. Ideas principales. ¿Qué problema aborda el artículo y cuál es su contribución central?
+2. Resultado central. Explica en tus palabras una figura, ecuación o resultado central del
+artículo.
+3. Conexión con el curso. Identifica temas del curso en el artículo y cómo se relacionan.
+4. Ejemplo. (ver sección siguiente).
+5. Valoración crítica. Comenta limitaciones del enfoque.
+6. Indica qué partes del artículo no lograron comprender y qué necesitarían estudiar para
+hacerlo.
+7. Trabajo con IA (ver sección siguiente)
+
+## 1. ¿Qué problema aborda el artículo y cuál es su contribución central?
+
+En el artículo The Bayesian lens and Bayesian blinkers (2023), Matthew Stephens analiza la relación entre los métodos bayesianos y no bayesianos, cuestionando la necesidad de adoptar exclusivamente uno de estos enfoques.
+
+Para explicar esto, el autor propone dos ideas clave. El primero, llamado lente bayesiana ( Bayesian lens ), consiste en mirar las técnicas tradicionales (frecuentistas) con ojos bayesianos para entender qué suposiciones previas se están haciendo en el fondo de forma implícita. El segundo, las anteojeras bayesianas ( Bayesian blinkers ), advierte sobre el riesgo de ponerse "anteojeras" y descartar métodos frecuentistas solo por motivos filosóficos, ignorando que muchas veces son muy útiles y rápidos de calcular en la práctica. 
+
+En este trabajo se profundiza en la relación entre los intervalos de confianza y los intervalos de credibilidad, analizando los supuestos bajo los cuales ambos coinciden. Para ello, se desarrolla el resultado presentado por Stephens, se establecen conexiones con los contenidos del curso de Inferencia II y se realiza un ejemplo en R que permite estudiar la influencia de la distribución previa sobre la inferencia posterior.
+
+## 2.  Resultado central. Explica en tus palabras una figura, ecuación o resultado central del artículo.
+
+Ecuacion elegida(2.2):
+
+$$
+P_{\theta \mid X}(\theta \in [X - 1.96s, \, X + 1.96s] \mid X) \approx 0.95
+$$
+
+El resultado establece una interpretación bayesiana del intervalo de confianza normal utilizando una previa difusa.
+
+Uno de los resultados presentados por Stephens (2023) consiste en establecer una conexión entre los intervalos de confianza frecuentistas y los intervalos de credibilidad bayesianos.
+
+Supongamos que se dispone de una observación proveniente del modelo
+
+$$X\mid\theta\sim N(\theta,s^2),$$
+
+donde $\theta$ es el parámetro desconocido y $s$ es el error estándar conocido.
+
+Desde el enfoque frecuentista, utilizando que
+
+$$\frac{X-\theta}{s}\sim N(0,1),$$
+
+se obtiene el intervalo de confianza al 95%:
+
+$$IC_{95\%}=[X-1.96s,X+1.96s].$$
+
+Su interpretación se basa en la frecuencia con la que el procedimiento contiene al verdadero parámetro bajo muestreos repetidos, siendo $\theta$ fijo y los extremos del intervalo aleatorios.
+
+Desde el enfoque bayesiano, mediante el teorema de Bayes se tiene que
+
+$$p(\theta\mid x)\propto p(x\mid\theta)p(\theta).$$
+
+Stephens, retomando el planteamiento de Savage, considera una distribución previa difusa, cuya densidad varía muy poco en la región donde se concentra la verosimilitud y no presenta valores excesivamente grandes fuera de ella.
+
+Para ilustrar matemáticamente este resultado, consideramos el caso particular de una **previa plana??????**, $p(\theta) \propto 1$. Entonces,
+
+$$p(\theta \mid x) \propto \exp\left\{-\frac{(\theta - x)^2}{2s^2}\right\},$$
+
+de donde se obtiene
+
+$$\theta \mid x \sim N(x, s^2).$$
+
+Por lo tanto, el intervalo de credibilidad al 95% coincide numéricamente con el intervalo de confianza frecuentista:
+
+$$\mathrm{ICr}_{95\%} = [x - 1.96s, \, x + 1.96s].$$
+
+**Para una previa suficientemente difusa????**, Stephens establece aproximadamente la misma equivalencia en la ecuación (2.2) del artículo.
+
+Sin embargo, la interpretación es diferente: desde el enfoque bayesiano podemos asignar una probabilidad posterior del 95% a que el parámetro pertenezca al intervalo.
+
+La contribución conceptual de este resultado consiste en identificar el supuesto bajo el cual es posible interpretar un intervalo de confianza como un intervalo de credibilidad. Cuando la distribución previa no es difusa, dicha interpretación puede dejar de ser adecuada.

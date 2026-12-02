@@ -1,0 +1,81 @@
+---
+title: "gráficos"
+format: html
+editor: visual
+---
+
+```{r}
+library(ggplot2)
+
+x <- 0.5
+s <- 0.2
+
+mu0 <- 0
+tau0 <- 10
+
+theta <- seq(-1, 2, length.out = 2000)
+
+datos <- data.frame(
+  theta = theta,
+  Previa = dnorm(theta, mu0, tau0),
+  Verosimilitud = dnorm(theta, x, s))
+
+LI <- qnorm(0.025, mean = x, sd = s)
+LS <- qnorm(0.975, mean = x, sd = s)
+
+ggplot(datos, aes(x = theta)) +
+  annotate(
+    "rect",
+    xmin = x - 5*s,
+    xmax = x + 5*s,
+    ymin = 0, ymax = Inf,
+    fill = "gray69", alpha = 0.1) +
+  
+  # Área del 95%
+  geom_ribbon(
+    data = subset(datos, theta >= LI & theta <= LS),
+    aes(ymin = 0, ymax = Verosimilitud),
+    fill = "steelblue", alpha = 0.3) +
+  
+  geom_line(aes(y = Previa, color = "Previa"),
+            linewidth = 1.2) +
+  geom_line(aes(y = Verosimilitud,
+                color = "Verosimilitud normalizada"),
+            linewidth = 1.2) +
+  
+  geom_vline(
+    xintercept = c(x - 5*s, x + 5*s),
+    linetype = "dashed") +
+  
+  # Texto dentro del área sombreada
+  geom_rect(
+    aes(xmin = x - 5*s,
+        xmax = x + 5*s,
+        ymin = 0, ymax = Inf,
+        fill = "Region"),
+    alpha = 0.1,
+    inherit.aes = FALSE,
+    data = data.frame()) +
+  annotate("text",
+           x = x, y = 0.8,
+           label = "95%",
+           size = 6) +
+  scale_color_manual(
+    name = NULL,
+    values = c(
+      "Previa" = "#E69F00",
+      "Verosimilitud normalizada" = "#0072B2"),
+    labels = c(
+      expression(Previa ~ N(0, 10^2)),
+      "Verosimilitud normalizada")) +
+  scale_fill_manual(
+    values = c("Region" = "gray45"),
+    labels = c(expression("Región" ~ "[" * x-5*s * "," ~ x+5*s * "]")),
+    name = NULL) +
+  scale_x_continuous(breaks = seq(-1, 2, by = 0.5)) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    legend.margin = margin(t = 0),
+    legend.box.spacing = unit(0, "cm"))
+```

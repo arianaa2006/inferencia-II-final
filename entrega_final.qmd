@@ -34,51 +34,27 @@ editor: visual
 
 \end{titlepage}
 
-# Pauta (luego borramos estas hojas)
-
-El objetivo es que identifiquen las ideas principales, las conecten con lo visto en el curso o las trabajen en un ejemplo simple. Al mismo tiempo, será importante poder reconocer qué partes no entendieron y por qué.
-
-El trabajo, considerando la entrega y la presentación, debe incluir:
-
-1\. **Ideas principales.** ¿Qué problema aborda el artículo y cuál es su contribución central?
-
-2\. **Resultado central.** Explica en tus palabras una figura, ecuación o resultado central del artículo.
-
-3\. **Conexión con el curso.** Identifica temas del curso en el artículo y cómo se relacionan.
-
-4\. **Ejemplo.** (ver sección siguiente).
-
-5\. **Valoración crítica.** Comenta limitaciones del enfoque.
-
-6\. Indica qué partes del artículo no lograron comprender y qué necesitarían estudiar para hacerlo.
-
-7\. **Trabajo con IA** (ver sección siguiente)
-
-## 2.1 Uso de herramientas de IA 
-
-El trabajo incluye un componente obligatorio de interacción con un chat de IA. Primero lean el artículo por su cuenta. Recién después:
-
-a\) **Pídanle al chat un resumen del artículo y una explicación de su idea central.** Evalúen la respuesta: ¿qué explicó correctamente?, ¿qué explicó de forma imprecisa o incorrecta?, 1 ¿qué omitió?. Encuentra al menos dos aspectos para agregar o modificar al resumen generado.
-
-b\) **Usen el chat como tutor para entender una parte del artículo que no comprendían** (un concepto, una ecuación, un argumento). Describan la interacción: qué preguntaron, qué les resultó útil, dónde tuvieron que repreguntar o desconfiar de la respuesta y cómo la verificaron contra el artículo.
-
-c\) **Ilustrar alguno de los conceptos del artículo con un ejemplo simple** implementado en código de R. Esto puede ser usando una simulación de juguete, o aplicar la idea central a un conjunto de datos conocido (ej: palmer pinguins, iris, etc)
-
-**Reporta los intercambios con la herramienta de IA en una página como máximo** incluido en la entrega escrita. Deben adjuntar la conversación, o un extracto relevante, como anexo; el anexo no cuenta para la extensión.
-
-Fuera de este componente, pueden usar herramientas de IA en otras partes del trabajo (por ejemplo, en el código), declarando brevemente cómo las usaron.
-
-\newpage
-
-## 1. ¿Qué problema aborda el artículo y cuál es su contribución central?
+## Introducción e ideas principales
 
 En el artículo The Bayesian lens and Bayesian blinkers (2023), Matthew Stephens analiza la relación entre los métodos bayesianos y no bayesianos, cuestionando la necesidad de adoptar exclusivamente uno de estos enfoques.
 
-Para explicar esto, el autor propone dos ideas clave. El primero, llamado lente bayesiana (Bayesian lens), consiste en mirar las técnicas tradicionales (frecuentistas) con ojos bayesianos para entender qué suposiciones previas se están haciendo en el fondo de forma implícita. El segundo, las anteojeras bayesianas (Bayesian blinkers), advierte sobre el riesgo de ponerse "anteojeras" y descartar métodos frecuentistas solo por motivos filosóficos, ignorando que muchas veces son muy útiles y rápidos de calcular en la práctica. 
+El autor introduce dos conceptos centrales. El primero, denominado lente bayesiana (Bayesian lens), consiste en buscar interpretaciones bayesianas de procedimientos tradicionalmente no bayesianos. El segundo, denominado anteojeras bayesianas (Bayesian blinkers), advierte sobre los riesgos de descartar métodos no bayesianos por razones filosóficas, sin considerar su utilidad práctica y eficiencia computacional.
 
-En este trabajo se profundiza en la relación entre los intervalos de confianza y los intervalos de credibilidad, analizando los supuestos bajo los cuales ambos coinciden. Para ello, se desarrolla el resultado presentado por Stephens, se establecen conexiones con los contenidos del curso de Inferencia II y se realiza un ejemplo en R que permite estudiar la influencia de la distribución previa sobre la inferencia posterior.
+## Resultado central: Intervalos de confianza desde la lente Bayesiana
 
-## 2. Resultado central. Explica en tus palabras una figura, ecuación o resultado central del artículo.
+Uno de los resultados presentados por Stephens consiste en establecer una conexión entre los intervalos de confianza frecuentistas y los intervalos de credibilidad bayesianos.
+
+Supongamos que se dispone de una observación proveniente del modelo: $X\mid\theta\sim N(\theta,s^2)$ donde $\theta$ es el parámetro desconocido y $s$ es el error estándar conocido.
+
+Desde el enfoque frecuentista, utilizando que: $\frac{X-\theta}{s}\sim N(0,1)$
+
+se obtiene el intervalo de confianza al 95%: $IC_{95\%}=[X-1.96s,X+1.96s]$
+
+Su interpretación se basa en la frecuencia con la que el procedimiento contiene al verdadero parámetro bajo muestreos repetidos, siendo $\theta$ fijo y los extremos del intervalo aleatorios.
+
+\newpage
+
+### **Lo que habías escrito al principio Ari:**
 
 Ecuacion elegida (2.2):
 
